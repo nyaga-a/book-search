@@ -1,32 +1,30 @@
-# React + TypeScript + Vite
+# 学習記録アプリ
+- 本アプリは、XXXXである。
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+## 機能
 
-Currently, two official plugins are available:
+## 使用技術
+- Vite：開発サーバーと本番用のビルドを提供するツール
+- React：状態から画面を作る仕組みで、一覧の追加・編集・削除に向いている
+- TypeScript：データの形を型で定義し、書き間違いを実行前に検知する
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
-
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `oxlint-tsgolint` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+## 起動方法
+```bash
+npm install
+npm run dev
 ```
+- ブラウザで `http://localhost:5173` を開く。
+- 動作確認は、Node.js v24.14.0
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+## 設計で判断したこと
+### 1.アプリ設計
+- Open LibraryのAPIで書籍を検索したところ日本語の本が少なかったため英語の本を対象にした
+- 20件の結果のうち、1件だけ形がおかしかったら、その本だけ除いた。「ユーザーが次に何をすればいいか分からないエラーは出さない」「理由が必要なのは作り手」だから
+- 検索結果の全体の形がおかしい場合はエラーとする。検索結果0件であると誤解を招くから
+
+### 2.
+
+### 3.
+
+## 今後の課題
+
