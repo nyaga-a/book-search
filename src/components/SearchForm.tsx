@@ -5,7 +5,7 @@ type Props = {
 };
 
 export function SearchForm({ onSearch }: Props) {
-  const [ query, setQuery ] = useState<string>("");
+  const [query, setQuery] = useState<string>("");
   const [error, setError] = useState<string>("");
 
   const handleSearch = (e: React.FormEvent) => {

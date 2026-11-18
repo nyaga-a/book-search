@@ -2,14 +2,18 @@ import type { SearchResponse } from "../types"
 
 type Props = {
     isLoading: boolean;
-    error: string;
+    isPaused: boolean;
+    error: Error | null;
     result: SearchResponse | undefined;
 };
 
-export function SearchResult({ isLoading, error, result }: Props) {
+export function SearchResult({ isLoading, isPaused, error, result }: Props) {
     if (isLoading) return <p>検索中...</p>;
-    if (error) return <p role="alert">{error}</p>;
-    if (!result) return <p>書名や著者名で検索できます（英語の本が中心です）</p>;
+    if(!result) {
+        if (error) return <p role="alert">検索できませんでした。通信状況を確認して、もう一度お試しください。</p>;
+        if (isPaused) return <p role="alert">オフラインです。接続が戻ったら自動で検索します。</p>;
+        return <p>書名や著者名で検索できます（英語の本が中心です）</p>;
+    }
     if (result.docs.length === 0) return <p>見つかりませんでした</p>;
     return <ul>
         {result.docs.map((doc) => (
