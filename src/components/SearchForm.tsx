@@ -1,11 +1,12 @@
 import { useState } from "react";
 
 type Props = {
+  initialQuery: string;
   onSearch: (query: string) => void;
 };
 
-export function SearchForm({ onSearch }: Props) {
-  const [query, setQuery] = useState<string>("");
+export function SearchForm({ initialQuery, onSearch }: Props) {
+  const [query, setQuery] = useState<string>(initialQuery);
   const [error, setError] = useState<string>("");
 
   const handleSearch = (e: React.FormEvent) => {

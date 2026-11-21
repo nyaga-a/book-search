@@ -15,7 +15,9 @@ export function SearchResult({ isLoading, isPaused, error, result }: Props) {
         return <p>書名や著者名で検索できます（英語の本が中心です）</p>;
     }
     if (result.docs.length === 0) return <p>見つかりませんでした</p>;
-    return <ul>
+    return <>
+    {isPaused && <p role="alert">オフラインです。前回の結果を表示しています。</p>}
+    <ul>
         {result.docs.map((doc) => (
             <li key={doc.key}>
                 {doc.cover_i !== undefined && (
@@ -25,5 +27,5 @@ export function SearchResult({ isLoading, isPaused, error, result }: Props) {
                 <span>{doc.author_name?.join(", ") || "著者不明"}</span>
             </li>
         ))}
-    </ul>;
+    </ul></>;
 }
