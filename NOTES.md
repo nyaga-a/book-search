@@ -147,6 +147,7 @@
 - 「再読み込み」で残るのは、「URL（例：アドレス欄の?q=react）」「ブラウザの保存領域（localStorage）」「サーバーのデータ（Open Libraryの本の情報）」
 - 再読み込みは「最初の描画」
 - 「ブラウザの履歴」に入っているものは、基本的にURLだけ
+- useSearchParamsを使うと、URLの ?q=react の部分を、状態のように読み書きできる
 - setSearchParamsを呼ぶと、ReactRouterはブラウザに「履歴に新しいURLを1件追加して」と頼む。履歴：[Google] → [/?q=react] → [/?q=redux]
 
 ## 2026-11-21
@@ -155,3 +156,29 @@
 - keyの役割は、「最初の描画以外でも、初期値を使い直させること」
 - useEffectを使う場面：localStorageに保存する、ブラウザのタブのタイトル（document.title）を変える、画面サイズの変化やオンライン/オフラインの切り替えを見張る、タイマー（一定時間ごとに何かする）、Reactで作られていない部品（地図など）を動かす
 - useEffectを使わない場面：ほかの値から計算できる値（描画の中で計算（派生状態））、ボタンを押したときの処理（イベントハンドラ）、propsが変わったら状態をやり直す（key）、データの取得（TanStack Queryなど）
+
+## 2026-11-22
+- TanStack Queryの担当：データを取ってくる、棚にしまう
+- React Routerの担当：URLと画面、ブラウザの履歴
+- <a href> と <Link> の違い：<a href>で移ると、ブラウザが読みこみ直して、棚は消える。戻るボタンで一覧に戻った時も、もう一度読みこみ直しになり、検索をやり直す。<Link to>は、読みこみ直しを止めてくれる部品
+- <Link to>が中でやっていることは、preventDefaultでブラウザの読みこみ直しを止める、ブラウザに「新しいURLを1件追加して」と頼む（setSearchParamsと同じ）、URLに合わせてReactが画面を切り替える
+- <Link to>でURLに合わせてReactが画面を切り替えると、画面に出るHTMLはふつうの<a href> （DevToolsの「Elements」タブで確かめられる）
+-  <Route path="/works/:workId" element={<BookDetailPage />} /> の :workId の : は、「ここには何が入ってもよく、それをworkIdという名前で受け取る」という意味
+- 実行して、画面が真っ白で原因が分からないときは、まず npm run build と Consoleを見る
+- <Link>のtoは、このアプリの中のURLを指す。そのため、to={doc.key}とすると、行き先は、http://localhost:5173/works/OL20915214W になる。これは、Appで作った <Route path="/works/:workId">に当てはまる。だから、BookDetailPageが表示される
+
+## 2026-11-23
+- export function SearchPage() {} は、名前付きのexportの書き方。importの書き方は、import { SearchPage } from "..."となり、1つのファイルからいくつでも出せる
+- export default SearchPage は、デフォルトの書き方。importの書き方は、import SearchPage from "..."となり、1つのファイルから、1つだけ出せる
+- 名前付きの書き方と、デフォルトの書き方は、どちらが正しいということはなく、プロジェクトの中でそろえることが大事
+- <Link to>に書くのは、いつもアプリの画面のURLである。APIのURLは、api.tsのfetchの中にしか出てこない
+- http://localhost:5173 は、どこのサイトかを指す。/works/OL30420448W は、パス（どの画面か）を指す。?q=react は、クエリ文字列を指す
+- パス：どの画面か。React Routerの<Route path>は、パスだけを見て、どの画面を出すか決める
+- クエリ文字列： ? から後ろ。その画面への追加の情報。どの画面にもつけられ、意味はそのアプリが決める
+
+## 2026-11-24
+- <Link>で移った時は、URLは変わるが、読みこみ直しは起きない。<Link>はブラウザの読みこみ直しを止めて、URLだけ書き換える（JavaScriptのメモリはそのまま）<Link>をクリック時やブラウザの戻る・進むボタンでは読みこみ直しは起きないが、アドレス欄に入力してEnterと再読み込み（F5）では読みこみ直しは起きる
+- 「（Linkで）検索結果に戻る」は、名前は「戻る」だが、ブラウザにとっては新しいページへの移動
+- App.tsxの<Routes>と<Route path>が、このアプリの画面の一覧（地図）。どこで使っているのかは、<Link to>、setSearchParams
+- ソースコードで見分けるコツは、URLの頭。https://openlibrary.org から始まるものは、よそのサーバー。/ から始まり、サイト名がないものは、自分のアプリの中
+- <Route path="*"> で「それ以外すべて」を受け止められる。動作確認方法は、アドレス欄に、存在しないURLを直接入力すれば試せる

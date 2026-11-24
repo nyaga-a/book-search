@@ -1,3 +1,4 @@
+import { Link } from "react-router";
 import type { SearchResponse } from "../types"
 
 type Props = {
@@ -5,9 +6,10 @@ type Props = {
     isPaused: boolean;
     error: Error | null;
     result: SearchResponse | undefined;
+    query: string;
 };
 
-export function SearchResult({ isLoading, isPaused, error, result }: Props) {
+export function SearchResult({ isLoading, isPaused, error, result, query }: Props) {
     if (isLoading) return <p>検索中...</p>;
     if(!result) {
         if (error) return <p role="alert">検索できませんでした。通信状況を確認して、もう一度お試しください。</p>;
@@ -23,7 +25,7 @@ export function SearchResult({ isLoading, isPaused, error, result }: Props) {
                 {doc.cover_i !== undefined && (
                     <img src={`https://covers.openlibrary.org/b/id/${doc.cover_i}-M.jpg`} alt="" />
                 )}
-                <span>{doc.title}</span>
+                <Link to={`${doc.key}?q=${encodeURIComponent(query)}`}>{doc.title}</Link>
                 <span>{doc.author_name?.join(", ") || "著者不明"}</span>
             </li>
         ))}
