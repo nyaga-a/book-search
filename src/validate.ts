@@ -1,4 +1,4 @@
-import type { SearchDoc, SearchResponse } from "./types";
+import type { SearchDoc, SearchResponse, Work } from "./types";
 
 // オブジェクトかどうか（nullを除く）
 function isObject(v: unknown): v is Record<string, unknown> {
@@ -36,4 +36,31 @@ export function parseSearchResponse(v: unknown): SearchResponse {
     }
 
     return { numFound: v.numFound, docs };
+}
+
+// 数値を確かめる関数
+function isNumberArray(v: unknown): v is number[] {
+    return Array.isArray(v) && v.every((item) => Number.isFinite(item))
+}
+
+// 詳細情報の中身
+function isWork(v: unknown): v is Work {
+  if (!isObject(v)) return false;
+  return (
+    typeof v.key === 'string' &&
+    typeof v.title === 'string' &&
+    (v.description === undefined ||
+        typeof v.description === "string" ||
+        (isObject(v.description) && typeof v.description.value === "string")) &&
+    (v.covers === undefined || isNumberArray(v.covers)) &&
+    (v.subjects === undefined || isStringArray(v.subjects))
+  );
+}
+
+// 詳細情報の確認
+export function parseWork(v: unknown): Work {
+    if(!isWork(v)) {
+        throw new Error("詳細情報の形が想定と違います");
+    }
+    return v;
 }
