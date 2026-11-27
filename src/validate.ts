@@ -64,3 +64,16 @@ export function parseWork(v: unknown): Work {
     }
     return v;
 }
+
+export function parseWorkAuthors(v: unknown): string[] {
+    // 1.全体の形（オブジェクトで、docsが配列か）を確かめる。違えばエラーとする
+    if(!(isObject(v) && Array.isArray(v.docs))) {
+        throw new Error("著者名の検索結果の形が想定と違います");
+    }
+    // 2.docsの最初の1件を取り出す
+    const first: unknown = v.docs[0];// 空ならundefined、anyをunknownに戻す
+    if(!isObject(first) || !isStringArray(first.author_name)) {
+        return [];
+    }
+    return first.author_name;
+}

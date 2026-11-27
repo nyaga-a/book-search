@@ -1,6 +1,6 @@
 import { Link, useParams, useSearchParams } from "react-router";
 import { useQuery } from "@tanstack/react-query";
-import { getWork } from "../api.ts";
+import { getWork, getWorkAuthors } from "../api.ts";
 
 export function BookDetailPage() {
     const { workId } = useParams();
@@ -17,7 +17,18 @@ export function BookDetailPage() {
       staleTime: 5 * 60 * 1000, // 5分間は新しいとみなし、取り直さない
     });
 
-    console.log(data);// ※確かめ用
+    const { data: authors } = useQuery({
+      queryKey: ["workAuthors", workId],
+      queryFn: () => {
+        if(!workId) throw new Error("作品の番号がありません");
+        return getWorkAuthors(workId);
+      },
+      enabled: workId !== undefined,
+      staleTime: 5 * 60 * 1000,
+    });
+
+    console.log("データ：" , data);// ※確かめ用
+    console.log("著者：" , authors);// ※確かめ用
 
     return (
         <>

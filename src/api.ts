@@ -1,5 +1,5 @@
 import type { SearchResponse, Work } from "./types";
-import { parseSearchResponse, parseWork } from "./validate";
+import { parseSearchResponse, parseWork, parseWorkAuthors } from "./validate";
 
 const FIELDS = "key,title,author_name,cover_i,ebook_access,language";
 const USE_MOCK = import.meta.env.VITE_USE_MOCK === "true";
@@ -41,4 +41,23 @@ export async function getWork(workId: string): Promise<Work> {
     // JSONを取り出して返す
     const data: unknown = await res.json();
     return parseWork(data);
+}
+
+export async function getWorkAuthors(workId: string): Promise<string[]> {
+    // USE_MOCKのときはwork-authors.json
+    if(USE_MOCK) {
+        await new Promise((resolve) => setTimeout(resolve, 500));
+        const { default: data } = await import("./mocks/work-authors.json");
+        return parseWorkAuthors(data);
+    }
+    // そうでなければ、search.json?=q=key:works/...をfetch
+    const url = 
+        `https://openlibrary.org/search.json?q=key:/works/${encodeURIComponent(workId)}&fields=author_name`;
+    const res = await fetch(url);
+    if(!res.ok) {
+        throw new Error(`著者情報の取得に失敗しました（${res.status})`);
+    }
+    // 流れはsearchBooks、getWorkと同じ
+    const data: unknown = await res.json();
+    return parseWorkAuthors(data);
 }
