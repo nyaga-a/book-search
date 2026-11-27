@@ -2,8 +2,14 @@ import type { SearchResponse, Work } from "./types";
 import { parseSearchResponse, parseWork } from "./validate";
 
 const FIELDS = "key,title,author_name,cover_i,ebook_access,language";
+const USE_MOCK = import.meta.env.VITE_USE_MOCK === "true";
 
 export async function searchBooks(query: string): Promise<SearchResponse> {
+    if(USE_MOCK) {
+        await new Promise((resolve) => setTimeout(resolve, 500));// 通信っぽく少し待つ
+        const { default: data } = await import("./mocks/search.json");
+        return parseSearchResponse(data);
+    }
     const url =
         `https://openlibrary.org/search.json?q=${encodeURIComponent(query)}` +
         `&limit=20&fields=${FIELDS}`;
@@ -19,6 +25,11 @@ export async function searchBooks(query: string): Promise<SearchResponse> {
 }
 
 export async function getWork(workId: string): Promise<Work> {
+    if(USE_MOCK) {
+        await new Promise((resolve) => setTimeout(resolve, 500));// 通信っぽく少し待つ
+        const { default: data } = await import("./mocks/work.json");
+        return parseWork(data);
+    }
     const url =
         `https://openlibrary.org/works/${encodeURIComponent(workId)}.json`;
     // fetchしてawait
