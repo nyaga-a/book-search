@@ -46,19 +46,23 @@ export function WorkDetail({
     }
     // workを表示
     return <>
-       {isPaused && <p role="alert">オフラインです。前回の結果を表示しています。</p>}
-       <h2>{work.title}</h2>
-       <AuthorNames authors={authors} isLoading={isAuthorsLoading} error={authorsError} />
-       <p>{getDescriptionText(work.description)}</p>
-       {work.subjects && work.subjects.length > 0 && (
-         <ul>
-            {work.subjects.slice(0, 10).map((s) => (
-                <li key={s}>{s}</li>
-            ))}
-         </ul>
-        )}
-       {work.covers?.[0] !== undefined && (
-        <img src={`https://covers.openlibrary.org/b/id/${work.covers[0]}-L.jpg`} alt="" />
-       )}
+        {isPaused && <p role="alert">オフラインです。前回の結果を表示しています。</p>}
+        <article className="work-detail">
+            <h2 className="work-title">{work.title}</h2>
+            <div className="work-authors">
+                <AuthorNames authors={authors} isLoading={isAuthorsLoading} error={authorsError} />
+            </div>
+            {work.covers?.[0] !== undefined && (
+                <img className="work-cover" src={`https://covers.openlibrary.org/b/id/${work.covers[0]}-L.jpg`} alt="" />
+            )}
+            <p className="work-description">{getDescriptionText(work.description)}</p>
+            {work.subjects && work.subjects.length > 0 && (
+                <ul className="work-subjects">
+                    {work.subjects.slice(0, 10).map((s) => (
+                        <li key={s}>{s}</li>
+                    ))}
+                </ul>
+                )}
+        </article>
     </>;
 }
