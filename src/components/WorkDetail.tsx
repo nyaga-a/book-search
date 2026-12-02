@@ -52,8 +52,10 @@ export function WorkDetail({
             <div className="work-authors">
                 <AuthorNames authors={authors} isLoading={isAuthorsLoading} error={authorsError} />
             </div>
-            {work.covers?.[0] !== undefined && (
+            {work.covers?.[0] !== undefined ? (
                 <img className="work-cover" src={`https://covers.openlibrary.org/b/id/${work.covers[0]}-L.jpg`} alt="" />
+            ) : (
+                <div className="work-cover work-cover-none">表紙なし</div>
             )}
             <p className="work-description">{getDescriptionText(work.description)}</p>
             {work.subjects && work.subjects.length > 0 && (
