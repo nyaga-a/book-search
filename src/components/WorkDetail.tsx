@@ -55,7 +55,7 @@ export function WorkDetail({
             {work.covers?.[0] !== undefined ? (
                 <img className="work-cover" src={`https://covers.openlibrary.org/b/id/${work.covers[0]}-L.jpg`} alt="" />
             ) : (
-                <div className="work-cover work-cover-none">表紙なし</div>
+                <div className="work-cover cover-none">表紙なし</div>
             )}
             <p className="work-description">{getDescriptionText(work.description)}</p>
             {work.subjects && work.subjects.length > 0 && (

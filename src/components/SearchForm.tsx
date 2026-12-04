@@ -20,12 +20,12 @@ export function SearchForm({ initialQuery, onSearch }: Props) {
   }
 
   return (
-    <>
+    <div className="search-form" >
        <form onSubmit={handleSearch}>
            <input name="query" type="search" aria-label="検索内容" value={query} onChange={(e) => {setQuery(e.target.value); setError("");}} />
            <button type="submit">検索</button>
        </form>
        {error && <p role="alert">{error}</p>}
-    </>
+    </div>
   );
 }

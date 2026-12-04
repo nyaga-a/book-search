@@ -19,14 +19,18 @@ export function SearchResult({ isLoading, isPaused, error, result, query }: Prop
     if (result.docs.length === 0) return <p>見つかりませんでした</p>;
     return <>
     {isPaused && <p role="alert">オフラインです。前回の結果を表示しています。</p>}
-    <ul>
+    <ul className="book-list">
         {result.docs.map((doc) => (
-            <li key={doc.key}>
-                {doc.cover_i !== undefined && (
-                    <img src={`https://covers.openlibrary.org/b/id/${doc.cover_i}-M.jpg`} alt="" />
+            <li key={doc.key} className="book-card">
+                {doc.cover_i !== undefined ? (
+                    <img className="book-card-cover" src={`https://covers.openlibrary.org/b/id/${doc.cover_i}-M.jpg`} alt="" />
+                ) : (
+                    <div className="book-card-cover cover-none">表紙なし</div>
                 )}
-                <Link to={`${doc.key}?q=${encodeURIComponent(query)}`}>{doc.title}</Link>
-                <span>{doc.author_name?.join(", ") || "著者不明"}</span>
+                <div className="book-card-body">
+                    <Link  className="book-card-title" to={`${doc.key}?q=${encodeURIComponent(query)}`}>{doc.title}</Link>
+                    <p  className="book-card-authors">{doc.author_name?.join(", ") || "著者不明"}</p>
+                </div>
             </li>
         ))}
     </ul></>;
